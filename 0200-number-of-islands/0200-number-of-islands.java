@@ -8,13 +8,13 @@ class Solution {
 
         if (grid[i][j] == '1') {
                     count++;
-                    dfs(grid , i ,j);
+                    bfs(grid , i ,j);
         }
     }
 }
 return count;
     } 
-public void dfs(char[][] grid , int i , int j){
+public void bfs(char[][] grid , int i , int j){
   int  n = grid.length;
       int  m = grid[0] .length;
     if(i< 0 || i>= n|| j<0||j>=m){
@@ -25,9 +25,9 @@ public void dfs(char[][] grid , int i , int j){
         return ;
     }
     grid[i][j] = '2';
-    dfs(grid,i-1,j);
-     dfs(grid,i+1,j);
-      dfs(grid,i,j+1);
-       dfs(grid,i,j-1);
+    bfs(grid,i-1,j);
+     bfs(grid,i+1,j);
+      bfs(grid,i,j+1);
+       bfs(grid,i,j-1);
 }
 }
